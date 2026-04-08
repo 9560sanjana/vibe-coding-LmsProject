@@ -1,0 +1,57 @@
+<div class="student-courses">
+  <mat-toolbar color="primary">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Available Courses</span>
+  </mat-toolbar>
+
+  <div class="container">
+    <h1>Browse Courses</h1>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading" class="courses-grid">
+      <mat-card *ngFor="let course of allCourses" class="course-card">
+        <mat-card-header>
+          <mat-card-title>{{ course.title }}</mat-card-title>
+          <mat-card-subtitle>{{ course.category }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ course.description }}</p>
+          <p><strong>Duration:</strong> {{ course.duration }} hours</p>
+          <p><strong>Instructor:</strong> {{ course.instructor_name }}</p>
+          <div *ngIf="isEnrolled(course.id)" class="enrolled-badge">
+            <mat-icon>check_circle</mat-icon> Enrolled
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" 
+                  (click)="enrollCourse(course.id)" 
+                  *ngIf="!isEnrolled(course.id)">
+            <mat-icon>school</mat-icon> Enroll
+          </button>
+          <button mat-raised-button color="warn" 
+                  (click)="unenrollCourse(course.id)" 
+                  *ngIf="isEnrolled(course.id)">
+            <mat-icon>cancel</mat-icon> Unenroll
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <div *ngIf="!loading && allCourses.length === 0" class="no-data">
+      No courses available at the moment.
+    </div>
+  </div>
+</div>

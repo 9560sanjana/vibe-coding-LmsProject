@@ -1,0 +1,85 @@
+<div class="about-container">
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="hero-content">
+      <h1>About Us</h1>
+      <p class="hero-subtitle">Empowering learners worldwide through innovative education</p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="content-wrapper">
+      <mat-card class="mission-card">
+        <mat-card-content>
+          <div class="mission-content">
+            <div class="mission-icon">
+              <mat-icon>rocket_launch</mat-icon>
+            </div>
+            <div class="mission-text">
+              <h2>Our Mission</h2>
+              <p>
+                Our mission is to democratize education by providing accessible, high-quality learning 
+                experiences to students worldwide. We believe that everyone deserves the opportunity to 
+                learn, grow, and achieve their goals through flexible, engaging online courses.
+              </p>
+              <p>
+                We partner with expert instructors and industry leaders to create comprehensive courses 
+                that prepare students for real-world success. Our platform combines cutting-edge technology 
+                with proven teaching methodologies to deliver an exceptional learning experience.
+              </p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="content-wrapper">
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="values-grid">
+        <mat-card *ngFor="let value of values" class="value-card">
+          <mat-card-content>
+            <mat-icon class="value-icon">{{ value.icon }}</mat-icon>
+            <h3>{{ value.title }}</h3>
+            <p>{{ value.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="content-wrapper">
+      <h2 class="section-title">Meet Our Team</h2>
+      <div class="team-grid">
+        <mat-card *ngFor="let member of teamMembers" class="team-card">
+          <mat-card-content>
+            <div class="member-image">
+              <mat-icon>{{ member.image }}</mat-icon>
+            </div>
+            <h3>{{ member.name }}</h3>
+            <p class="member-role">{{ member.role }}</p>
+            <p class="member-description">{{ member.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="about-cta">
+    <mat-card class="cta-card">
+      <mat-card-content>
+        <h2>Join Our Learning Community</h2>
+        <p>Start your journey with thousands of students learning on our platform</p>
+        <button mat-raised-button color="primary" routerLink="/signup" class="cta-button">
+          Get Started Today
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>

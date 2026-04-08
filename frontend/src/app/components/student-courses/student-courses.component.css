@@ -1,0 +1,49 @@
+.student-courses {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  margin: 30px 0;
+  color: #333;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.course-card {
+  transition: transform 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.course-card mat-card-content p {
+  margin: 10px 0;
+  color: #666;
+}
+
+.enrolled-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4caf50;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.enrolled-badge mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.course-card mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}

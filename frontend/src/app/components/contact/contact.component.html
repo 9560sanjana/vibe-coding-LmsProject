@@ -1,0 +1,129 @@
+<div class="contact-container">
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="hero-content">
+      <h1>Contact Us</h1>
+      <p class="hero-subtitle">We'd love to hear from you. Get in touch with us!</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="contact-content">
+    <div class="content-wrapper">
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-section">
+          <h2>Get In Touch</h2>
+          <p class="info-description">
+            Have questions about our courses or platform? Our team is here to help you succeed in your learning journey.
+          </p>
+
+          <div class="contact-info-cards">
+            <mat-card *ngFor="let info of contactInfo" class="info-card">
+              <mat-card-content>
+                <div class="info-content">
+                  <mat-icon class="info-icon">{{ info.icon }}</mat-icon>
+                  <div class="info-text">
+                    <h4>{{ info.title }}</h4>
+                    <a [href]="info.link" class="info-value">{{ info.value }}</a>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-section">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+              <button mat-icon-button color="primary" aria-label="Facebook">
+                <mat-icon>facebook</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" aria-label="Twitter">
+                <mat-icon>tag</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" aria-label="LinkedIn">
+                <mat-icon>business</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" aria-label="Instagram">
+                <mat-icon>photo_camera</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+          <mat-card class="form-card">
+            <mat-card-header>
+              <mat-card-title>Send us a Message</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div *ngIf="successMessage" class="success-message">
+                <mat-icon>check_circle</mat-icon>
+                {{ successMessage }}
+              </div>
+
+              <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <input matInput formControlName="name" placeholder="Your full name">
+                  <mat-icon matPrefix>person</mat-icon>
+                  <mat-error *ngIf="submitted && f['name'].errors?.['required']">
+                    Name is required
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Email</mat-label>
+                  <input matInput type="email" formControlName="email" placeholder="your.email@example.com">
+                  <mat-icon matPrefix>email</mat-icon>
+                  <mat-error *ngIf="submitted && f['email'].errors?.['required']">
+                    Email is required
+                  </mat-error>
+                  <mat-error *ngIf="submitted && f['email'].errors?.['email']">
+                    Please enter a valid email
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Subject</mat-label>
+                  <input matInput formControlName="subject" placeholder="Message subject">
+                  <mat-icon matPrefix>subject</mat-icon>
+                  <mat-error *ngIf="submitted && f['subject'].errors?.['required']">
+                    Subject is required
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Message</mat-label>
+                  <textarea matInput formControlName="message" rows="6" placeholder="Your message..."></textarea>
+                  <mat-icon matPrefix>message</mat-icon>
+                  <mat-error *ngIf="submitted && f['message'].errors?.['required']">
+                    Message is required
+                  </mat-error>
+                  <mat-error *ngIf="submitted && f['message'].errors?.['minlength']">
+                    Message must be at least 10 characters
+                  </mat-error>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit" class="submit-button">
+                  <mat-icon>send</mat-icon>
+                  Send Message
+                </button>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section (Optional Placeholder) -->
+  <section class="map-section">
+    <div class="map-placeholder">
+      <mat-icon>map</mat-icon>
+      <p>Map Location</p>
+    </div>
+  </section>
+</div>

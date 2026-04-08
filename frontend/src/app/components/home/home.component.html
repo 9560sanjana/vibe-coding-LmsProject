@@ -1,0 +1,57 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Learning Management System</h1>
+      <p class="hero-subtitle">Empower your learning journey with our comprehensive online courses</p>
+      <div class="hero-buttons">
+        <button mat-raised-button color="primary" routerLink="/signup" class="cta-button">
+          Get Started
+        </button>
+        <button mat-stroked-button color="primary" routerLink="/about">
+          Learn More
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <mat-icon class="hero-icon">school</mat-icon>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <h2 class="section-title">Why Choose Our Platform?</h2>
+    <div class="features-grid">
+      <mat-card *ngFor="let feature of features" class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon">{{ feature.icon }}</mat-icon>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div *ngFor="let stat of stats" class="stat-item">
+        <h3 class="stat-number">{{ stat.number }}</h3>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <mat-card class="cta-card">
+      <mat-card-content>
+        <h2>Ready to Start Learning?</h2>
+        <p>Join thousands of students already learning on our platform</p>
+        <button mat-raised-button color="accent" routerLink="/signup" class="cta-button">
+          Sign Up Now
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </section>
+</div>

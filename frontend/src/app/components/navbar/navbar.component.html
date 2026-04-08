@@ -1,0 +1,61 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <a mat-button routerLink="/" class="logo">
+        <mat-icon>school</mat-icon>
+        <span>LMS</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a mat-button routerLink="/home" routerLinkActive="active">
+          <mat-icon>home</mat-icon>
+          Home
+        </a>
+        <a mat-button routerLink="/about" routerLinkActive="active">
+          <mat-icon>info</mat-icon>
+          About
+        </a>
+        <a mat-button routerLink="/contact" routerLinkActive="active">
+          <mat-icon>contact_mail</mat-icon>
+          Contact
+        </a>
+        
+        <a mat-button *ngIf="isLoggedIn" [routerLink]="getDashboardRoute()" routerLinkActive="active">
+          <mat-icon>dashboard</mat-icon>
+          Dashboard
+        </a>
+      </nav>
+    </div>
+
+    <div class="navbar-right">
+      <div *ngIf="isLoggedIn" class="user-section">
+        <button mat-button [matMenuTriggerFor]="userMenu" class="user-button">
+          <mat-icon>account_circle</mat-icon>
+          <span>{{ userName }}</span>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item [routerLink]="getDashboardRoute()">
+            <mat-icon>dashboard</mat-icon>
+            <span>Dashboard</span>
+          </button>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <div *ngIf="!isLoggedIn" class="auth-buttons">
+        <a mat-button routerLink="/login">
+          <mat-icon>login</mat-icon>
+          Login
+        </a>
+        <a mat-raised-button color="accent" routerLink="/signup">
+          <mat-icon>person_add</mat-icon>
+          Sign Up
+        </a>
+      </div>
+    </div>
+  </div>
+</mat-toolbar>

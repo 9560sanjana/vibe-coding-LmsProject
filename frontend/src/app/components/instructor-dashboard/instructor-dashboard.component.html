@@ -1,0 +1,65 @@
+<div class="dashboard">
+  <mat-toolbar color="primary">
+    <span>LMS - Instructor Dashboard</span>
+    <span class="spacer"></span>
+    <span class="user-info">{{ currentUser?.name }}</span>
+    <button mat-icon-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="container">
+    <h1>Welcome, {{ currentUser?.name }}!</h1>
+    
+    <div *ngIf="loading" class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading">
+      <div class="stats-container">
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <mat-icon class="stat-icon">school</mat-icon>
+            <h2>{{ myCourses.length }}</h2>
+            <p>My Courses</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" routerLink="/instructor/courses/create">
+          <mat-icon>add</mat-icon> Create New Course
+        </button>
+        <button mat-raised-button color="accent" routerLink="/instructor/courses">
+          <mat-icon>list</mat-icon> View My Courses
+        </button>
+      </div>
+
+      <h2 class="section-title">My Recent Courses</h2>
+      
+      <div *ngIf="myCourses.length === 0" class="no-data">
+        <p>You haven't created any courses yet.</p>
+        <button mat-raised-button color="primary" routerLink="/instructor/courses/create">
+          Create Your First Course
+        </button>
+      </div>
+
+      <div class="courses-grid" *ngIf="myCourses.length > 0">
+        <mat-card *ngFor="let course of myCourses.slice(0, 3)" class="course-card">
+          <mat-card-header>
+            <mat-card-title>{{ course.title }}</mat-card-title>
+            <mat-card-subtitle>{{ course.category }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ course.description }}</p>
+            <p><strong>Duration:</strong> {{ course.duration }} hours</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary" [routerLink]="['/instructor/courses/edit', course.id]">Edit</button>
+            <button mat-button color="accent" [routerLink]="['/instructor/courses', course.id, 'students']">View Students</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

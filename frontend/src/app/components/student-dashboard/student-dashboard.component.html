@@ -1,0 +1,79 @@
+<div class="dashboard">
+  <mat-toolbar color="primary">
+    <span>LMS - Student Dashboard</span>
+    <span class="spacer"></span>
+    <span class="user-info">{{ currentUser?.name }}</span>
+    <button mat-icon-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <div class="container">
+    <h1>Welcome, {{ currentUser?.name }}!</h1>
+    
+    <div *ngIf="loading" class="loading">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading">
+      <div class="stats-container">
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <mat-icon class="stat-icon">school</mat-icon>
+            <h2>{{ enrolledCourses.length }}</h2>
+            <p>Enrolled Courses</p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <mat-icon class="stat-icon">assessment</mat-icon>
+            <h2>{{ availableCourses.length }}</h2>
+            <p>Available Courses</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" routerLink="/student/courses">
+          <mat-icon>search</mat-icon> Browse Courses
+        </button>
+        <button mat-raised-button color="accent" routerLink="/student/my-courses">
+          <mat-icon>book</mat-icon> My Courses
+        </button>
+        <button mat-raised-button routerLink="/student/progress">
+          <mat-icon>trending_up</mat-icon> Track Progress
+        </button>
+      </div>
+
+      <h2 class="section-title">My Enrolled Courses</h2>
+      
+      <div *ngIf="enrolledCourses.length === 0" class="no-data">
+        <p>You are not enrolled in any courses yet.</p>
+        <button mat-raised-button color="primary" routerLink="/student/courses">
+          Browse Available Courses
+        </button>
+      </div>
+
+      <div class="courses-grid" *ngIf="enrolledCourses.length > 0">
+        <mat-card *ngFor="let enrollment of enrolledCourses.slice(0, 3)" class="course-card">
+          <mat-card-header>
+            <mat-card-title>{{ enrollment.title }}</mat-card-title>
+            <mat-card-subtitle>{{ enrollment.category }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ enrollment.description }}</p>
+            <p><strong>Instructor:</strong> {{ enrollment.instructor_name }}</p>
+            <div class="progress-section">
+              <p><strong>Progress:</strong> {{ getProgressForCourse(enrollment.course_id) }}%</p>
+              <mat-progress-bar mode="determinate" [value]="getProgressForCourse(enrollment.course_id)"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary">Continue Learning</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
